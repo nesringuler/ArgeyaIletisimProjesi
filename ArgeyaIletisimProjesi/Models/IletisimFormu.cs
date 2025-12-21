@@ -12,7 +12,6 @@ public class IletisimFormu
     public string AdSoyad { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Telefon zorunludur.")]
-    // 10-11 hane sadece rakam (örn: 05xx... için 11 hane)
     [RegularExpression(@"^\d{10,11}$", ErrorMessage = "Telefon sadece rakam olmalı (10-11 hane).")]
     public string Telefon { get; set; } = string.Empty;
 
