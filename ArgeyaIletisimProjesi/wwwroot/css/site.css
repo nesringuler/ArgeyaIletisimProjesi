@@ -1,0 +1,130 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* ================== ÝLETÝÞÝM FORMU (KIRMIZI-BORDO TEMA) ================== */
+:root {
+    --c-primary: #c0362c; /* kýrmýzý-bordo (ana) */
+    --c-secondary: #e26d5a; /* açýk bordo/koral (gradient) */
+    --c-accent: #ffd6d1; /* çok açýk pembe vurgu */
+    --c-bg: #fbf5f5; /* sayfa arkaplaný (çok açýk) */
+    --c-surface: #ffffff; /* kart zemini */
+    --c-text: #2b1b1b; /* yazý rengi (yumuþak koyu) */
+    --c-label-bg: #fff0f0; /* label arka plan */
+    --c-border: #f2c2bc; /* sýnýr rengi */
+}
+
+/* Arkaplaný hafif yumuþat */
+body {
+    background: var(--c-bg);
+}
+
+/* Kart */
+.contact-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+}
+
+/* Üst baþlýk alaný */
+.contact-header {
+    background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 100%);
+    color: #fff;
+    padding: 22px 24px;
+}
+
+.contact-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: .2px;
+}
+
+.contact-subtitle {
+    margin: 6px 0 0;
+    opacity: .92;
+}
+
+/* Label’larý renkli þerit gibi yap */
+.field-label {
+    display: inline-block;
+    font-weight: 800;
+    color: var(--c-text);
+    background: var(--c-label-bg);
+    border-left: 6px solid var(--c-primary);
+    padding: 7px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+    /* Zorunlu yýldýz */
+    .field-label.required::after {
+        content: " *";
+        color: #b42318; /* kýrmýzý */
+        font-weight: 900;
+    }
+
+/* Input */
+.field-input {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--c-border);
+}
+
+    .field-input:focus {
+        border-color: var(--c-primary);
+        box-shadow: 0 0 0 .2rem rgba(192, 54, 44, 0.15);
+    }
+
+/* Gönder butonu: Bootstrap primary rengini ezelim */
+.btn-theme {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+    border-radius: 12px;
+    font-weight: 900;
+    padding: 12px 16px;
+}
+
+    .btn-theme:hover,
+    .btn-theme:focus {
+        background: #a92f27; /* biraz koyu hover */
+        border-color: #a92f27;
+    }
+
+/* Baþarý/hata mesajlarýný tema ile uyumlu yap */
+.alert-theme-success {
+    border-color: rgba(25,135,84,.25);
+}
+
+.alert-theme-danger {
+    border-color: rgba(176, 35, 24, .25);
+}
+/* ======================================================================== */

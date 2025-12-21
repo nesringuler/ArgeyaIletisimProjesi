@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ArgeyaletisimProjesi.Models.IletisimFormu>
+
+@{
+    ViewData["Title"] = "Mesajlar";
+}
+
+<h2>Mesajlar</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tarih</th>
+            <th>Ad Soyad</th>
+            <th>Telefon</th>
+            <th>E-posta</th>
+            <th>Departman</th>
+            <th>Mesaj</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.AdSoyad</td>
+                <td>@item.Telefon</td>
+                <td>@item.Eposta</td>
+                <td>@item.Departman</td>
+                <td>@item.Mesaj</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,52 @@
+﻿@{
+    var title = ViewData["Title"] ?? "ArgeyaletisimProjesi";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - ArgeyaletisimProjesi</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ArgeyaletisimProjesi.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light border-bottom shadow-sm" style="background-color: #ffffff;">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-danger" asp-controller="Home" asp-action="Index">
+                    ArgeyaletisimProjesi
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-4 mb-5">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-auto py-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="fst-italic">
+                    Nesrin Güler tarafından tasarlandı
+                </small>
+
+                <small>
+                    &copy; @DateTime.Now.Year - ArgeyaletisimProjesi
+                </small>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

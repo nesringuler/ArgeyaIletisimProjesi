@@ -1,0 +1,90 @@
+﻿@model ArgeyaletisimProjesi.Models.IletisimFormu
+@using ArgeyaletisimProjesi.Models
+
+@{
+    ViewData["Title"] = "İletişim Formu";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm contact-card">
+                <div class="contact-header">
+                    <h2 class="contact-title">İletişim Formu</h2>
+                    <div class="contact-subtitle">Lütfen aşağıdaki alanları doldurup gönderin.</div>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @* Üstte feedback *@
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-theme-success" role="alert">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-theme-danger" role="alert">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <div class="text-muted mb-3">
+                        Zorunlu alanlar <strong>*</strong> ile işaretlidir.
+                    </div>
+
+                    <form asp-action="Create" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="AdSoyad" class="field-label required"></label>
+                            <input asp-for="AdSoyad" class="form-control field-input" placeholder="Örn: Nesrin Güler" />
+                            <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Telefon" class="field-label required"></label>
+                            <input asp-for="Telefon" class="form-control field-input" placeholder="Örn: 05XXXXXXXXX" />
+                            <span asp-validation-for="Telefon" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Eposta" class="field-label required"></label>
+                            <input asp-for="Eposta" class="form-control field-input" placeholder="Örn: ornek@mail.com" />
+                            <span asp-validation-for="Eposta" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Departman" class="field-label required"></label>
+                            <select asp-for="Departman" class="form-select field-input" asp-items="Html.GetEnumSelectList<Department>()">
+                                <option value="">Seçiniz</option>
+                            </select>
+                            <span asp-validation-for="Departman" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Mesaj" class="field-label required"></label>
+                            <textarea asp-for="Mesaj" class="form-control field-input" rows="5" placeholder="Mesajınızı yazın..."></textarea>
+                            <span asp-validation-for="Mesaj" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-theme w-100">
+                            Gönder
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
